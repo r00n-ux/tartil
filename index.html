@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4efe4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1417" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tartîl">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="Suivi de récitation du Coran hors-ligne, avec détection des erreurs de mémorisation et de tajwîd.">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Tartîl</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" crossorigin="anonymous">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{"onnxruntime-web/all":"https://cdn.jsdelivr.net/npm/onnxruntime-web@1.30.0/dist/ort.all.bundle.min.mjs"}}</script>
+<script type="module" src="app.js"></script>
+</head>
+<body data-view="idle" data-mode="free">
+
+<header class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+      <rect x="2" y="2" width="44" height="44" rx="12" fill="var(--ink)"/>
+      <path d="M12 31c4-1 8-1 12 1s8 2 12 0" fill="none" stroke="var(--paper)" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M12 24c4-1 8-1 12 1s8 2 12 0" fill="none" stroke="var(--gold)" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="24" cy="15" r="2.6" fill="var(--gold)"/>
+    </svg>
+    <div>
+      <h1>Tartîl</h1>
+      <p id="status" class="status">Récitation &amp; tajwîd, sur votre iPhone</p>
+    </div>
+  </div>
+  <button id="btn-settings" class="icon-btn" type="button" aria-label="Réglages">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.5 7.5 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.5 7.5 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.5 7.5 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.5 7.5 0 0 0 2.6-1.5l2.4 1 2-3.4-2-1.6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+
+<main>
+  <section id="install" class="card install" hidden>
+    <strong>Installer l'app</strong>
+    <p>Dans Safari, touchez <span class="share" aria-label="Partager">⬆︎</span> puis « Sur l'écran d'accueil ». Tartîl s'ouvrira alors comme une app et fonctionnera hors connexion.</p>
+    <button class="link" type="button" data-close="install">Plus tard</button>
+  </section>
+
+  <section class="stage" aria-live="polite">
+    <div class="place-row">
+      <span id="place" class="place">Récitation libre</span>
+      <span id="lock" class="lock" hidden>suivi</span>
+    </div>
+    <div id="mushaf" class="mushaf" dir="rtl" lang="ar"></div>
+    <div id="welcome" class="welcome">
+      <p class="bismillah" dir="rtl" lang="ar">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</p>
+      <p>Récitez de mémoire, d'où vous voulez. Tartîl retrouve votre place à la voix, suit chaque mot et relève les oublis, les mots changés et les points de tajwîd à revoir.</p>
+      <p class="small">Tout se passe sur l'iPhone : le son n'est jamais envoyé.</p>
+    </div>
+    <p id="hint" class="hint" hidden></p>
+  </section>
+
+  <section id="summary" class="card summary" hidden></section>
+
+  <section class="notes" aria-label="Remarques">
+    <div class="tabs" role="tablist">
+      <button role="tab" type="button" data-tab="tajweed" aria-selected="true">Tajwîd <b id="n-tajweed">0</b></button>
+      <button role="tab" type="button" data-tab="memo" aria-selected="false">Mémorisation <b id="n-memo">0</b></button>
+    </div>
+    <div id="filters" class="chips" role="group" aria-label="Filtrer par règle"></div>
+    <ol id="list-tajweed" class="list"></ol>
+    <ol id="list-memo" class="list" hidden></ol>
+    <p id="empty" class="empty">Les remarques apparaîtront ici pendant la récitation.</p>
+  </section>
+</main>
+
+<footer class="dock">
+  <form id="passage" class="passage" hidden>
+    <label class="f-surah">Sourate
+      <select id="p-surah"></select>
+    </label>
+    <label>Du verset <input id="p-from" type="number" inputmode="numeric" min="1" value="1"></label>
+    <label>au <input id="p-to" type="number" inputmode="numeric" min="1" value="7"></label>
+  </form>
+  <div class="dock-row">
+    <div class="seg" role="tablist" aria-label="Mode">
+      <button type="button" data-mode="free" aria-selected="true">Libre</button>
+      <button type="button" data-mode="passage" aria-selected="false">Passage</button>
+    </div>
+    <button id="btn-go" class="go" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="i-mic"><rect x="8.5" y="3" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="i-stop"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor"/></svg>
+      <span id="go-label">Commencer</span>
+    </button>
+  </div>
+  <div class="meter" aria-hidden="true"><i id="level"></i></div>
+  <div id="loading" class="loading" hidden>
+    <div class="bar"><i id="progress"></i></div>
+    <p><span id="progress-label">0 %</span> · <span id="loading-detail">Préparation…</span></p>
+    <button id="btn-cancel" class="link" type="button">Annuler</button>
+  </div>
+  <p id="error" class="error" role="alert" hidden></p>
+</footer>
+
+<dialog id="sheet-word" class="sheet">
+  <form method="dialog" class="sheet-head"><h2 id="sw-title" dir="rtl" lang="ar"></h2><button class="icon-btn" aria-label="Fermer">✕</button></form>
+  <p id="sw-ref" class="muted"></p>
+  <ol id="sw-list" class="list"></ol>
+</dialog>
+
+<dialog id="sheet-settings" class="sheet">
+  <form method="dialog" class="sheet-head"><h2>Réglages</h2><button class="icon-btn" aria-label="Fermer">✕</button></form>
+
+  <fieldset>
+    <legend>Sensibilité du tajwîd</legend>
+    <div class="seg seg-wide" id="s-sens">
+      <button type="button" data-v="lenient">Indulgente</button>
+      <button type="button" data-v="normal">Normale</button>
+      <button type="button" data-v="strict">Stricte</button>
+    </div>
+    <p class="muted">Indulgente ne signale que les écarts nets. Stricte signale aussi les cas limites, au risque de fausses alertes.</p>
+  </fieldset>
+
+  <fieldset>
+    <legend>Règles vérifiées</legend>
+    <div id="s-families" class="toggles"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Affichage</legend>
+    <label class="toggle"><input type="checkbox" id="s-hide"><span><b>Masquer la suite</b><small>Les mots pas encore récités restent cachés (révision du ḥifẓ).</small></span></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Erreurs de mémorisation</legend>
+    <div class="seg seg-wide" id="s-confirm">
+      <button type="button" data-v="next-word">Au mot suivant</button>
+      <button type="button" data-v="delay">Après 2,5 s</button>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Modèle de reconnaissance</legend>
+    <div class="seg seg-wide" id="s-tier">
+      <button type="button" data-v="auto">Auto</button>
+      <button type="button" data-v="lite">Léger · 25 Mo</button>
+      <button type="button" data-v="full">Complet · 68 Mo</button>
+    </div>
+    <p class="muted">Auto choisit le modèle léger sur iPhone. Le complet est un peu plus précis et demande plus de mémoire.</p>
+  </fieldset>
+
+  <fieldset>
+    <legend>Hors connexion</legend>
+    <p id="s-storage" class="muted">…</p>
+    <div class="row">
+      <button id="btn-persist" type="button" class="btn">Garder les données</button>
+      <button id="btn-clear" type="button" class="btn ghost">Effacer les modèles</button>
+    </div>
+  </fieldset>
+
+  <fieldset class="about">
+    <legend>À propos</legend>
+    <p>Tartîl suit la lecture Ḥafṣ ʿan ʿÂṣim. Les remarques de tajwîd sont des <b>indications</b> calculées par un modèle : elles aident à réviser mais ne remplacent pas l'écoute d'un enseignant qualifié.</p>
+    <p>Vérifiés : madd (présence et durée), ikhfâ', iqlâb, iẓhâr, idghâm, lâm shamsiyya, ghunna, shadda, voyelles, confusions de lettres (ḥâ'/hâ', ʿayn/hamza, ṣâd/sîn, ḍâd, ṭâ', ẓâ', qâf/kâf, thâ', dhâl). Non vérifiés : qalqala, tafkhîm du râ' et du lâm, imâla, ishmâm, rawm.</p>
+    <p class="small">Moteur de reconnaissance : <a href="https://tilawa.dev" target="_blank" rel="noopener">Tilawa</a> (code MIT, modèles CC BY 4.0, © yazinsai). Texte coranique : <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil</a>. Phonétisation : quran-transcript (MIT). Inférence : ONNX Runtime (MIT). Police : Amiri Quran (OFL).</p>
+    <p class="small" id="s-version"></p>
+  </fieldset>
+</dialog>
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+Tartîl — avis et licences
+=========================
+
+Tartîl est une application web locale construite sur le moteur open source Tilawa,
+avec une couche d'analyse du tajwîd ajoutée.
+
+1. Moteur Tilawa (@tilawa/core 2.1.0, code embarqué dans web-*.js)
+   https://github.com/yazinsai/tilawa — Licence MIT, Copyright (c) yazinsai.
+   Le code a été modifié de façon minime : des « observateurs » en lecture seule
+   (alignement, indices, durées) ont été ajoutés pour la couche tajwîd.
+
+   MIT License
+   Permission is hereby granted, free of charge, to any person obtaining a copy of this
+   software and associated documentation files (the "Software"), to deal in the Software
+   without restriction, including without limitation the rights to use, copy, modify, merge,
+   publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons
+   to whom the Software is furnished to do so, subject to the following conditions:
+   The above copyright notice and this permission notice shall be included in all copies or
+   substantial portions of the Software.
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+   INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+   PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE
+   FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+   OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+   DEALINGS IN THE SOFTWARE.
+
+2. Modèles de reconnaissance Tilawa v2 (téléchargés depuis https://tilawa.dev/v2/)
+   Licence CC BY 4.0 — crédit : « Tilawa (tilawa.dev) » et les jeux de données listés
+   dans https://github.com/yazinsai/tilawa/blob/main/NOTICE.md
+
+3. Référence phonétique ref-v3 : texte Tanzil (https://tanzil.net), phonétisé avec
+   quran-transcript (MIT, obadx). Le texte coranique est reproduit tel quel.
+
+4. ONNX Runtime Web 1.30.0 (chargé depuis cdn.jsdelivr.net) — Licence MIT, Microsoft.
+
+5. Police Amiri Quran (Google Fonts) — SIL Open Font License 1.1.
+
+6. Couche tajwîd, interface Tartîl — MIT.
+
+Les remarques de tajwîd sont des indications produites automatiquement ; elles ne
+constituent pas un jugement faisant autorité sur une récitation.

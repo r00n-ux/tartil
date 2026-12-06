@@ -1,0 +1,45 @@
+TARTÎL — suivi de récitation du Coran et erreurs de tajwîd, sur iPhone
+=====================================================================
+
+Ce dossier est une app web complète (aucun serveur à programmer). Elle doit être
+publiée sur une adresse https pour que l'iPhone autorise le micro. Le plus simple et
+gratuit : GitHub Pages. Tout peut se faire depuis l'iPhone, dans Safari.
+
+1. Créer le site (une seule fois, ≈ 5 min)
+   a. Sur github.com, connectez-vous (ou créez un compte gratuit).
+   b. Ouvrez github.com/new → nom du dépôt : tartil → cochez « Public » → « Create repository ».
+   c. Sur la page du dépôt vide, touchez « uploading an existing file ».
+   d. « choose your files » → dans Fichiers, ouvrez le dossier « tartil » décompressé,
+      touchez « Sélectionner », sélectionnez TOUS les fichiers → « Ouvrir ».
+   e. En bas : « Commit changes ».
+   f. Settings → Pages → Source : « Deploy from a branch » → Branch : main, dossier « / (root) » → Save.
+   g. Après 1 à 2 minutes, le site est en ligne : https://VOTRE-NOM.github.io/tartil/
+
+2. Installer sur l'iPhone
+   a. Ouvrez cette adresse dans Safari.
+   b. Bouton Partager → « Sur l'écran d'accueil » (laissez « Ouvrir comme app web » activé) → Ajouter.
+   c. Ouvrez Tartîl depuis son icône, touchez « Commencer », autorisez le micro.
+      Le premier lancement télécharge ≈ 60 Mo (modèle de reconnaissance, texte de référence,
+      moteur ONNX) : faites-le en Wi-Fi. Ensuite, l'app fonctionne en mode avion.
+
+3. Utilisation
+   • Libre : récitez d'où vous voulez, l'app retrouve la sourate et le verset à la voix.
+   • Passage : choisissez une sourate et des versets ; l'app reste dans ce passage.
+   • Onglet Mémorisation : mots oubliés, ajoutés, changés, passages sautés (moteur Tilawa).
+   • Onglet Tajwîd : madd (omis, trop court, trop long), ikhfâ', iqlâb, iẓhâr, idghâm,
+     lâm shamsiyya, ghunna, shadda, voyelles, confusions de lettres (ح/ه, ع/ء, ص/س, ض, ط, ظ, ق…).
+   • Touchez un mot : remarques + prononciation de référence + règles présentes dans le mot.
+   • Réglages : sensibilité (indulgente / normale / stricte), règles vérifiées, mode
+     « masquer la suite » pour réviser le ḥifẓ, modèle léger ou complet.
+
+Bon à savoir
+   • Les durées (madd, ghunna) sont mesurées par rapport à votre propre rythme :
+     1 temps = la durée médiane de vos voyelles brèves.
+   • Non vérifiés : qalqala, tafkhîm du râ' et du lâm, imâla, ishmâm, rawm.
+   • Les remarques de tajwîd sont des indications automatiques : elles ne remplacent pas
+     un enseignant qualifié.
+   • Gardez l'écran allumé pendant la récitation (l'iPhone coupe le micro écran verrouillé).
+   • Mise à jour : remplacez les fichiers du dépôt ; l'app se met à jour à la prochaine ouverture en ligne.
+
+Crédits : moteur Tilawa (tilawa.dev, MIT / modèles CC BY 4.0), texte Tanzil, quran-transcript,
+ONNX Runtime, police Amiri Quran. Détails dans LICENSES.txt.
