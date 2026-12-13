@@ -17,9 +17,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" crossorigin="anonymous">
-<link rel="stylesheet" href="styles-f5876c93.css">
+<link rel="stylesheet" href="styles-5c487a30.css">
 <script type="importmap">{"imports":{"onnxruntime-web/all":"https://cdn.jsdelivr.net/npm/onnxruntime-web@1.30.0/dist/ort.all.bundle.min.mjs"}}</script>
-<script type="module" src="app-5M5WIYVG.js"></script>
+<script type="module" src="app-B32G5EGO.js"></script>
 </head>
 <body data-view="mushaf" data-rec="idle">
 
@@ -31,7 +31,7 @@
       <span>Programme</span><b id="n-due" hidden>0</b>
     </button>
     <button id="btn-goto" class="mtitle" type="button" aria-label="Aller à une sourate ou une page">
-      <b id="m-surah">Al-Fâtiḥa</b><span id="m-info">Juz 1 · page 1</span>
+      <b id="m-surah">Al-Fâtiḥa</b><span id="m-info">Juz 1 · page 1</span><span id="m-page" class="mpg">p. 1</span>
     </button>
     <button id="btn-settings" class="icon-btn" type="button" aria-label="Réglages">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.5 7.5 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.5 7.5 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.5 7.5 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.5 7.5 0 0 0 2.6-1.5l2.4 1 2-3.4-2-1.6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
@@ -84,9 +84,9 @@
     <section id="p-today" class="ptoday"></section>
     <section class="psec" id="s-learning"><h2>Nouveaux versets <small id="t-learning"></small></h2><ol id="p-learning" class="blocks"></ol></section>
     <section class="psec" id="s-reviews"><h2>Révisions du jour <small id="t-reviews"></small></h2><ol id="p-reviews" class="blocks"></ol></section>
-    <details class="psec" id="s-post"><summary><h2>Reportés à demain <small id="t-post"></small></h2></summary><p class="muted">Ils dépassent votre budget du jour. Ils passeront en priorité demain.</p><ol id="p-post" class="blocks"></ol></details>
+    <details class="psec" id="s-post"><summary><h2><span id="h-post">Reportés</span> <small id="t-post"></small></h2></summary><p class="muted" id="m-post">Ils dépassent le temps de révision du jour. Ils passeront en priorité à la prochaine séance.</p><ol id="p-post" class="blocks"></ol></details>
     <section class="psec" id="s-done"><h2>Faits aujourd'hui</h2><ol id="p-done" class="blocks"></ol></section>
-    <section class="psec" id="s-week"><h2>7 prochains jours</h2><div id="p-week" class="week"></div></section>
+    <section class="psec" id="s-week"><div class="whead"><h2>Ma semaine</h2><button id="btn-week" class="pill" type="button">Créneaux et rappels</button></div><div id="p-week" class="wlist"></div></section>
     <details class="psec" id="s-all"><summary><h2>Tous les blocs <small id="t-all"></small></h2></summary><ol id="p-all" class="blocks compact"></ol></details>
   </main>
 </section>
@@ -157,6 +157,28 @@
   <button id="btn-add-ok" class="btn wide" type="button">Ajouter</button>
 </dialog>
 
+<dialog id="sheet-week" class="sheet">
+  <form method="dialog" class="sheet-head"><h2>Créneaux et rappels</h2><button class="icon-btn" aria-label="Fermer">✕</button></form>
+  <p class="muted">Vos séances de chaque jour. « Nouveaux versets » reçoit les versets en cours d'apprentissage, « Révisions » les anciens. Un jour sans séance est un jour de repos : rien n'y est prévu, la suite attend la séance suivante.</p>
+  <div id="wk-days"></div>
+  <p id="wk-warn" class="warn" hidden></p>
+  <div class="row"><button id="wk-copy" class="btn ghost small" type="button">Copier lundi sur tous les jours</button></div>
+  <fieldset class="wk-cal">
+    <legend>Rappels dans le Calendrier</legend>
+    <label class="inline">Alerte <select id="wk-alarm">
+      <option value="0">à l'heure de la séance</option>
+      <option value="5">5 min avant</option>
+      <option value="10">10 min avant</option>
+      <option value="15">15 min avant</option>
+      <option value="30">30 min avant</option>
+      <option value="60">1 h avant</option>
+    </select></label>
+    <button id="wk-ics" class="btn wide" type="button">Ajouter mes séances au Calendrier</button>
+    <p class="muted">Dans le menu qui s'ouvre, choisissez « Calendrier » s'il y figure. Sinon, choisissez « Enregistrer dans Fichiers », ouvrez le fichier dans l'app Fichiers et touchez « Ajouter tout » (ou envoyez-le-vous par Mail et touchez la pièce jointe). Les alertes du Calendrier arrivent en notification ; le détail de chaque séance est dans Programme › Ma semaine.</p>
+    <p class="muted">Après un changement de créneaux, supprimez d'abord les anciens événements « Tartîl » du Calendrier, puis ajoutez les nouveaux.</p>
+  </fieldset>
+</dialog>
+
 <dialog id="sheet-settings" class="sheet">
   <form method="dialog" class="sheet-head"><h2>Réglages</h2><button class="icon-btn" aria-label="Fermer">✕</button></form>
 
@@ -168,6 +190,13 @@
     </div>
     <p class="muted">Les deux éditions ont 604 pages de 15 lignes mais pas les mêmes fins de ligne. Pour reconnaître la vôtre : dans l'édition 1405, la sourate al-Burûj commence en haut d'une page ; dans la 1421, la page commence par le dernier verset d'al-Inshiqâq.</p>
     <button id="btn-check-edition" class="btn ghost" type="button">Voir la page d'al-Burûj</button>
+    <p class="muted" style="margin-top:14px">Pages affichées</p>
+    <div class="seg seg-wide" id="s-pages">
+      <button type="button" data-v="auto">Automatique</button>
+      <button type="button" data-v="1">Une page</button>
+      <button type="button" data-v="2">Deux pages</button>
+    </div>
+    <p class="muted">Automatique : deux pages en vis-à-vis quand l'écran est large (iPhone Duo ouvert), sinon une page. Les boutons passent sur le côté quand cela laisse le texte plus grand.</p>
     <p id="s-fonts" class="muted"></p>
     <div class="row"><button id="btn-fonts" class="btn ghost" type="button">Télécharger tout le muṣḥaf</button></div>
   </fieldset>
@@ -175,7 +204,7 @@
   <fieldset>
     <legend>Programme</legend>
     <label class="inline">Révisions par jour, au plus <input id="s-budget" type="number" inputmode="numeric" min="10" max="240" step="5"> min</label>
-    <p class="muted">Les nouveaux versets s'ajoutent à ce temps. Durées estimées d'après votre rythme réel (<span id="s-pace"></span>).</p>
+    <p class="muted">Les nouveaux versets s'ajoutent à ce temps, qui est aussi limité par la durée de vos séances « Révisions » (Programme › Créneaux et rappels). Durées estimées d'après votre rythme réel (<span id="s-pace"></span>).</p>
     <div class="row">
       <button id="btn-export" class="btn ghost" type="button">Sauvegarder le programme</button>
       <label class="btn ghost file">Restaurer…<input id="in-import" type="file" accept="application/json,.json"></label>

@@ -1,20 +1,18 @@
 /* Tartîl service worker: the app shell works offline; CDN and ONNX runtime files are kept once fetched.
    The model and the Quran reference are cached by the Tilawa engine itself (Cache API "tilawa-models"). */
-const SHELL = "tartil-shell-1f19b24ed976";
+const SHELL = "tartil-shell-cab88cdfae25";
 const RUNTIME = "tartil-runtime-v1";
 const FILES = [
  "./",
- "./app-5M5WIYVG.js",
+ "./app-B32G5EGO.js",
  "./apple-touch-icon.png",
  "./icon-192.png",
  "./icon-512.png",
  "./index.html",
  "./manifest.webmanifest",
  "./maskable-512.png",
- "./mushaf-1405-5AU63U5X.js",
- "./mushaf-1421-QT2YPG5S.js",
- "./styles-f5876c93.css",
- "./web-IDACI262.js"
+ "./styles-5c487a30.css",
+ "./web-V5EFFHIY.js"
 ];
 
 self.addEventListener("install", (event) => {

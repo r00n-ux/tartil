@@ -7,7 +7,11 @@ NOUVEAU DANS CETTE VERSION
     Médine 1405 ou Médine 1421. Pour reconnaître la vôtre : dans la 1405, la sourate
     al-Burûj commence en haut d'une page ; dans la 1421, la page commence par le dernier
     verset d'al-Inshiqâq (bouton « Voir la page d'al-Burûj » dans les Réglages).
-    iPhone Duo : une page plié ou déplié, deux pages en vis-à-vis tenu à l'horizontale.
+    Plein écran : le texte prend toute la hauteur ; quand c'est plus avantageux, les boutons
+    passent dans une colonne sur le côté. iPhone Duo ouvert : deux pages en vis-à-vis comme
+    le muṣḥaf imprimé (page impaire à droite) ; fermé : une page. Ouvert et tourné d'un quart
+    de tour : une seule page, encore plus grande. Réglages › Muṣḥaf › Pages affichées :
+    Automatique, Une page ou Deux pages.
   • Bouton œil : masque la suite du texte, les mots apparaissent au fil de la récitation
     (révision du ḥifẓ) ; la mise en page reste visible.
   • Programme de révision (répétition espacée) :
@@ -17,6 +21,23 @@ NOUVEAU DANS CETTE VERSION
         (À revoir / Difficile / Bien / Facile), note modifiable dans le bilan ;
       - 1 h de révisions par jour au plus (réglable) : le surplus passe en priorité le lendemain ;
       - intervalle maximal : 30 jours.
+  • Ma semaine (Programme) : jour par jour, chaque séance avec ce qu'elle contient
+    (nouveaux versets, rubʿ à réviser) et sa durée estimée.
+      - « Créneaux et rappels » : vos séances de chaque jour (heure, « Nouveaux »,
+        « Révisions » ou « Les deux », durée). Par défaut : 20 h 30 nouveaux versets,
+        21 h révisions, tous les jours. Un jour sans séance est un jour de repos : rien
+        n'y est prévu (ni révision ni étape d'apprentissage).
+      - Les révisions d'un jour tiennent dans ses séances « Révisions » (et dans le
+        maximum des Réglages) ; le surplus passe à la séance suivante.
+      - « Ajouter mes séances au Calendrier » : crée des événements répétés chaque
+        semaine, avec une alerte (à l'heure, ou 5 à 60 min avant). Ce sont ces alertes
+        du Calendrier qui arrivent en notification : une app web ne peut pas programmer
+        seule ses notifications. Dans le menu de partage, choisissez « Calendrier » s'il
+        y figure ; sinon « Enregistrer dans Fichiers », ouvrez le fichier dans Fichiers et
+        touchez « Ajouter tout » (ou envoyez-le-vous par Mail et touchez la pièce jointe).
+        Astuce : créez d'abord un calendrier « Tartîl » dans l'app Calendrier et
+        choisissez-le à l'ajout ; pour changer de créneaux, supprimez ce calendrier puis
+        ajoutez à nouveau vos séances.
   • Fausses remarques corrigées : l'alif / la hamza en début de verset, le mîm ou le nûn en
     fin de mot et les autres lettres faibles ne sont plus signalés comme « omis ».
   • Durée des madd et de la ghunna : plus évaluée (trop souvent fausse). Les remarques
@@ -25,10 +46,11 @@ NOUVEAU DANS CETTE VERSION
 METTRE À JOUR VOTRE SITE (GitHub, depuis l'iPhone)
   1. Décompressez Tartil-app.zip dans Fichiers.
   2. Sur la page de votre dépôt : « Add file » › « Upload files » › choisissez TOUS les
-     fichiers du dossier « tartil » › « Commit changes ». Il n'y a que des fichiers
-     .html, .js, .css, .png, .txt et .webmanifest (plus de .json).
-  3. Les anciens fichiers (app.js, styles.css, web-….js, et les .json s'ils sont passés)
-     peuvent rester dans le dépôt : ils ne sont plus utilisés.
+     fichiers du dossier « tartil » (12 petits fichiers, aucun au-dessus de 230 Ko)
+     › « Commit changes ». Les pages du muṣḥaf ne sont plus dans le dépôt : l'app les
+     charge à la demande, comme la calligraphie, et les garde sur l'iPhone.
+  3. Les anciens fichiers (app.js, styles.css, mushaf-….js, les .json…) peuvent rester
+     dans le dépôt : ils ne sont plus utilisés.
   4. Attendez que l'onglet « Actions » du dépôt affiche une coche verte (1 à 10 min), puis
      fermez complètement Tartîl et rouvrez-le, connecté à Internet : la nouvelle version
      s'affiche dès cette ouverture.
@@ -36,7 +58,7 @@ METTRE À JOUR VOTRE SITE (GitHub, depuis l'iPhone)
 HORS CONNEXION
   • Le moteur de reconnaissance (≈ 60 Mo) se télécharge au premier appui sur le micro.
   • Les pages du muṣḥaf s'enregistrent au fil de la lecture ; pour tout avoir d'un coup,
-    Réglages › Muṣḥaf › « Télécharger tout le muṣḥaf » (≈ 50 Mo en 1405, ≈ 95 Mo en 1421, en Wi-Fi).
+    Réglages › Muṣḥaf › « Télécharger tout le muṣḥaf » (≈ 60 Mo en 1405, ≈ 110 Mo en 1421, en Wi-Fi).
   • Le programme est enregistré sur l'iPhone. Réglages › Programme › « Sauvegarder le
     programme » crée un fichier à garder (et « Restaurer… » pour le recharger).
 
