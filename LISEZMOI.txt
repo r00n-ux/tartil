@@ -9,7 +9,11 @@ NOUVEAU DANS CETTE VERSION
     verset d'al-Inshiqâq (bouton « Voir la page d'al-Burûj » dans les Réglages).
     Plein écran : le texte prend toute la hauteur ; quand c'est plus avantageux, les boutons
     passent dans une colonne sur le côté. iPhone Duo ouvert : deux pages en vis-à-vis comme
-    le muṣḥaf imprimé (page impaire à droite) ; fermé : une page. Ouvert et tourné d'un quart
+    le muṣḥaf imprimé (page impaire à droite), seules à l'écran, la reliure exactement au
+    milieu, sur le pli (position « livre » écran légèrement plié). Touchez la marge ou
+    l'espace entre les lignes pour afficher les boutons ; ils se cachent seuls (pendant la
+    récitation, un point rouge dans le coin indique le micro). Fermé : une page.
+    Fond : clair par défaut, même si l'iPhone est en mode sombre (Réglages › Muṣḥaf › Fond). Ouvert et tourné d'un quart
     de tour : une seule page, encore plus grande. Réglages › Muṣḥaf › Pages affichées :
     Automatique, Une page ou Deux pages.
   • Bouton œil : masque la suite du texte, les mots apparaissent au fil de la récitation
@@ -29,15 +33,11 @@ NOUVEAU DANS CETTE VERSION
         n'y est prévu (ni révision ni étape d'apprentissage).
       - Les révisions d'un jour tiennent dans ses séances « Révisions » (et dans le
         maximum des Réglages) ; le surplus passe à la séance suivante.
-      - « Ajouter mes séances au Calendrier » : crée des événements répétés chaque
-        semaine, avec une alerte (à l'heure, ou 5 à 60 min avant). Ce sont ces alertes
-        du Calendrier qui arrivent en notification : une app web ne peut pas programmer
-        seule ses notifications. Dans le menu de partage, choisissez « Calendrier » s'il
-        y figure ; sinon « Enregistrer dans Fichiers », ouvrez le fichier dans Fichiers et
-        touchez « Ajouter tout » (ou envoyez-le-vous par Mail et touchez la pièce jointe).
-        Astuce : créez d'abord un calendrier « Tartîl » dans l'app Calendrier et
-        choisissez-le à l'ajout ; pour changer de créneaux, supprimez ce calendrier puis
-        ajoutez à nouveau vos séances.
+      - Rappels : une app web ne peut pas programmer seule des notifications. La fiche
+        « Créneaux et rappels » liste les événements à créer une fois dans l'app
+        Calendrier (heure, répétition, alerte) ; leurs alertes arrivent en notification.
+        Pour que l'alerte sonne : Réglages › Calendrier › Alertes par défaut, ou
+        l'alerte de chaque événement.
   • Fausses remarques corrigées : l'alif / la hamza en début de verset, le mîm ou le nûn en
     fin de mot et les autres lettres faibles ne sont plus signalés comme « omis ».
   • Durée des madd et de la ghunna : plus évaluée (trop souvent fausse). Les remarques
