@@ -1,45 +1,44 @@
-TARTÎL — suivi de récitation du Coran et erreurs de tajwîd, sur iPhone
-=====================================================================
+TARTÎL 2 — muṣḥaf de Médine, suivi de récitation, tajwîd et programme de révision
+=====================================================================================
 
-Ce dossier est une app web complète (aucun serveur à programmer). Elle doit être
-publiée sur une adresse https pour que l'iPhone autorise le micro. Le plus simple et
-gratuit : GitHub Pages. Tout peut se faire depuis l'iPhone, dans Safari.
+NOUVEAU DANS CETTE VERSION
+  • Le muṣḥaf de Médine en plein écran : 604 pages de 15 lignes, calligraphie du Complexe
+    du Roi Fahd, mêmes fins de ligne que l'imprimé. Deux éditions au choix (Réglages) :
+    Médine 1405 ou Médine 1421. Pour reconnaître la vôtre : dans la 1405, la sourate
+    al-Burûj commence en haut d'une page ; dans la 1421, la page commence par le dernier
+    verset d'al-Inshiqâq (bouton « Voir la page d'al-Burûj » dans les Réglages).
+    iPhone Duo : une page plié ou déplié, deux pages en vis-à-vis tenu à l'horizontale.
+  • Bouton œil : masque la suite du texte, les mots apparaissent au fil de la récitation
+    (révision du ḥifẓ) ; la mise en page reste visible.
+  • Programme de révision (répétition espacée) :
+      - « Déjà appris » (ex. juz ʿAmma, par rubʿ) : entre directement dans les révisions ;
+      - « Nouveaux » versets : repris le jour même, puis J+1, J+2, J+4, J+7, puis révisions ;
+      - chaque récitation d'un bloc est notée automatiquement d'après les erreurs détectées
+        (À revoir / Difficile / Bien / Facile), note modifiable dans le bilan ;
+      - 1 h de révisions par jour au plus (réglable) : le surplus passe en priorité le lendemain ;
+      - intervalle maximal : 30 jours.
+  • Fausses remarques corrigées : l'alif / la hamza en début de verset, le mîm ou le nûn en
+    fin de mot et les autres lettres faibles ne sont plus signalés comme « omis ».
+  • Durée des madd et de la ghunna : plus évaluée (trop souvent fausse). Les remarques
+    « madd » (voyelle longue raccourcie) sont désactivées par défaut (Réglages › Règles).
 
-1. Créer le site (une seule fois, ≈ 5 min)
-   a. Sur github.com, connectez-vous (ou créez un compte gratuit).
-   b. Ouvrez github.com/new → nom du dépôt : tartil → cochez « Public » → « Create repository ».
-   c. Sur la page du dépôt vide, touchez « uploading an existing file ».
-   d. « choose your files » → dans Fichiers, ouvrez le dossier « tartil » décompressé,
-      touchez « Sélectionner », sélectionnez TOUS les fichiers → « Ouvrir ».
-   e. En bas : « Commit changes ».
-   f. Settings → Pages → Source : « Deploy from a branch » → Branch : main, dossier « / (root) » → Save.
-   g. Après 1 à 2 minutes, le site est en ligne : https://VOTRE-NOM.github.io/tartil/
+METTRE À JOUR VOTRE SITE (GitHub, depuis l'iPhone)
+  1. Décompressez Tartil-app.zip dans Fichiers.
+  2. Sur la page de votre dépôt : « Add file » › « Upload files » › choisissez TOUS les
+     fichiers du dossier « tartil » › « Commit changes ». Il n'y a que des fichiers
+     .html, .js, .css, .png, .txt et .webmanifest (plus de .json).
+  3. Les anciens fichiers (app.js, styles.css, web-….js, et les .json s'ils sont passés)
+     peuvent rester dans le dépôt : ils ne sont plus utilisés.
+  4. Attendez que l'onglet « Actions » du dépôt affiche une coche verte (1 à 10 min), puis
+     fermez complètement Tartîl et rouvrez-le, connecté à Internet : la nouvelle version
+     s'affiche dès cette ouverture.
 
-2. Installer sur l'iPhone
-   a. Ouvrez cette adresse dans Safari.
-   b. Bouton Partager → « Sur l'écran d'accueil » (laissez « Ouvrir comme app web » activé) → Ajouter.
-   c. Ouvrez Tartîl depuis son icône, touchez « Commencer », autorisez le micro.
-      Le premier lancement télécharge ≈ 60 Mo (modèle de reconnaissance, texte de référence,
-      moteur ONNX) : faites-le en Wi-Fi. Ensuite, l'app fonctionne en mode avion.
+HORS CONNEXION
+  • Le moteur de reconnaissance (≈ 60 Mo) se télécharge au premier appui sur le micro.
+  • Les pages du muṣḥaf s'enregistrent au fil de la lecture ; pour tout avoir d'un coup,
+    Réglages › Muṣḥaf › « Télécharger tout le muṣḥaf » (≈ 50 Mo en 1405, ≈ 95 Mo en 1421, en Wi-Fi).
+  • Le programme est enregistré sur l'iPhone. Réglages › Programme › « Sauvegarder le
+    programme » crée un fichier à garder (et « Restaurer… » pour le recharger).
 
-3. Utilisation
-   • Libre : récitez d'où vous voulez, l'app retrouve la sourate et le verset à la voix.
-   • Passage : choisissez une sourate et des versets ; l'app reste dans ce passage.
-   • Onglet Mémorisation : mots oubliés, ajoutés, changés, passages sautés (moteur Tilawa).
-   • Onglet Tajwîd : madd (omis, trop court, trop long), ikhfâ', iqlâb, iẓhâr, idghâm,
-     lâm shamsiyya, ghunna, shadda, voyelles, confusions de lettres (ح/ه, ع/ء, ص/س, ض, ط, ظ, ق…).
-   • Touchez un mot : remarques + prononciation de référence + règles présentes dans le mot.
-   • Réglages : sensibilité (indulgente / normale / stricte), règles vérifiées, mode
-     « masquer la suite » pour réviser le ḥifẓ, modèle léger ou complet.
-
-Bon à savoir
-   • Les durées (madd, ghunna) sont mesurées par rapport à votre propre rythme :
-     1 temps = la durée médiane de vos voyelles brèves.
-   • Non vérifiés : qalqala, tafkhîm du râ' et du lâm, imâla, ishmâm, rawm.
-   • Les remarques de tajwîd sont des indications automatiques : elles ne remplacent pas
-     un enseignant qualifié.
-   • Gardez l'écran allumé pendant la récitation (l'iPhone coupe le micro écran verrouillé).
-   • Mise à jour : remplacez les fichiers du dépôt ; l'app se met à jour à la prochaine ouverture en ligne.
-
-Crédits : moteur Tilawa (tilawa.dev, MIT / modèles CC BY 4.0), texte Tanzil, quran-transcript,
-ONNX Runtime, police Amiri Quran. Détails dans LICENSES.txt.
+Les remarques de tajwîd sont des indications automatiques : elles ne remplacent pas un
+enseignant qualifié. Crédits et licences : LICENSES.txt.

@@ -35,7 +35,14 @@ avec une couche d'analyse du tajwîd ajoutée.
 
 5. Police Amiri Quran (Google Fonts) — SIL Open Font License 1.1.
 
-6. Couche tajwîd, interface Tartîl — MIT.
+6. Muṣḥaf de Médine : polices QPC (King Fahd Glorious Qur'an Printing Complex, éditions
+   1405 H et 1421 H), mise en page ligne par ligne issue de Quran.com, regroupée par
+   zonetecde/mushaf-layout (ISC) — https://github.com/zonetecde/mushaf-layout
+   Les polices sont chargées depuis ce dépôt (version figée) et gardées sur l'appareil.
+
+7. Découpage en rubʿ et en juz (lecture Ḥafṣ) : quran-meta — Licence MIT, (c) 2020 Quran-Center.
+
+8. Couche tajwîd, programme de révision, interface Tartîl — MIT.
 
 Les remarques de tajwîd sont des indications produites automatiquement ; elles ne
 constituent pas un jugement faisant autorité sur une récitation.

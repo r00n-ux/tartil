@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f4efe4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#f6f1e4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1417" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tartîl">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="description" content="Suivi de récitation du Coran hors-ligne, avec détection des erreurs de mémorisation et de tajwîd.">
+<meta name="description" content="Muṣḥaf de Médine, suivi de récitation hors connexion, erreurs de mémorisation et de tajwîd, programme de révision.">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -17,101 +17,170 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" crossorigin="anonymous">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles-f5876c93.css">
 <script type="importmap">{"imports":{"onnxruntime-web/all":"https://cdn.jsdelivr.net/npm/onnxruntime-web@1.30.0/dist/ort.all.bundle.min.mjs"}}</script>
-<script type="module" src="app.js"></script>
+<script type="module" src="app-5M5WIYVG.js"></script>
 </head>
-<body data-view="idle" data-mode="free">
+<body data-view="mushaf" data-rec="idle">
 
-<header class="top">
-  <div class="brand">
-    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
-      <rect x="2" y="2" width="44" height="44" rx="12" fill="var(--ink)"/>
-      <path d="M12 31c4-1 8-1 12 1s8 2 12 0" fill="none" stroke="var(--paper)" stroke-width="2.6" stroke-linecap="round"/>
-      <path d="M12 24c4-1 8-1 12 1s8 2 12 0" fill="none" stroke="var(--gold)" stroke-width="2.6" stroke-linecap="round"/>
-      <circle cx="24" cy="15" r="2.6" fill="var(--gold)"/>
-    </svg>
-    <div>
-      <h1>Tartîl</h1>
-      <p id="status" class="status">Récitation &amp; tajwîd, sur votre iPhone</p>
+<!-- ===================================================== Muṣḥaf (full screen) -->
+<section id="v-mushaf" class="view mview">
+  <header class="mbar">
+    <button id="btn-plan" class="pill" type="button" aria-label="Programme de révision">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>Programme</span><b id="n-due" hidden>0</b>
+    </button>
+    <button id="btn-goto" class="mtitle" type="button" aria-label="Aller à une sourate ou une page">
+      <b id="m-surah">Al-Fâtiḥa</b><span id="m-info">Juz 1 · page 1</span>
+    </button>
+    <button id="btn-settings" class="icon-btn" type="button" aria-label="Réglages">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.5 7.5 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.5 7.5 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.5 7.5 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.5 7.5 0 0 0 2.6-1.5l2.4 1 2-3.4-2-1.6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    </button>
+  </header>
+
+  <div id="pages" class="pages" aria-label="Page du muṣḥaf"></div>
+
+  <div class="mfloat">
+    <div id="target" class="chip-target" hidden><span id="target-label"></span><button id="btn-untarget" type="button" aria-label="Annuler la révision ciblée">✕</button></div>
+    <p id="toast" class="toast" hidden></p>
+    <div id="loading" class="loadcard" hidden>
+      <div class="bar"><i id="progress"></i></div>
+      <p><span id="progress-label">0 %</span> · <span id="loading-detail">Préparation…</span> <button id="btn-cancel" class="link" type="button">Annuler</button></p>
     </div>
+    <p id="error" class="errcard" role="alert" hidden></p>
   </div>
-  <button id="btn-settings" class="icon-btn" type="button" aria-label="Réglages">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.5 7.5 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.5 7.5 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.5 7.5 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.5 7.5 0 0 0 2.6-1.5l2.4 1 2-3.4-2-1.6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-  </button>
-</header>
 
-<main>
-  <section id="install" class="card install" hidden>
-    <strong>Installer l'app</strong>
-    <p>Dans Safari, touchez <span class="share" aria-label="Partager">⬆︎</span> puis « Sur l'écran d'accueil ». Tartîl s'ouvrira alors comme une app et fonctionnera hors connexion.</p>
-    <button class="link" type="button" data-close="install">Plus tard</button>
-  </section>
-
-  <section class="stage" aria-live="polite">
-    <div class="place-row">
-      <span id="place" class="place">Récitation libre</span>
-      <span id="lock" class="lock" hidden>suivi</span>
-    </div>
-    <div id="mushaf" class="mushaf" dir="rtl" lang="ar"></div>
-    <div id="welcome" class="welcome">
-      <p class="bismillah" dir="rtl" lang="ar">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</p>
-      <p>Récitez de mémoire, d'où vous voulez. Tartîl retrouve votre place à la voix, suit chaque mot et relève les oublis, les mots changés et les points de tajwîd à revoir.</p>
-      <p class="small">Tout se passe sur l'iPhone : le son n'est jamais envoyé.</p>
-    </div>
-    <p id="hint" class="hint" hidden></p>
-  </section>
-
-  <section id="summary" class="card summary" hidden></section>
-
-  <section class="notes" aria-label="Remarques">
-    <div class="tabs" role="tablist">
-      <button role="tab" type="button" data-tab="tajweed" aria-selected="true">Tajwîd <b id="n-tajweed">0</b></button>
-      <button role="tab" type="button" data-tab="memo" aria-selected="false">Mémorisation <b id="n-memo">0</b></button>
-    </div>
-    <div id="filters" class="chips" role="group" aria-label="Filtrer par règle"></div>
-    <ol id="list-tajweed" class="list"></ol>
-    <ol id="list-memo" class="list" hidden></ol>
-    <p id="empty" class="empty">Les remarques apparaîtront ici pendant la récitation.</p>
-  </section>
-</main>
-
-<footer class="dock">
-  <form id="passage" class="passage" hidden>
-    <label class="f-surah">Sourate
-      <select id="p-surah"></select>
-    </label>
-    <label>Du verset <input id="p-from" type="number" inputmode="numeric" min="1" value="1"></label>
-    <label>au <input id="p-to" type="number" inputmode="numeric" min="1" value="7"></label>
-  </form>
-  <div class="dock-row">
-    <div class="seg" role="tablist" aria-label="Mode">
-      <button type="button" data-mode="free" aria-selected="true">Libre</button>
-      <button type="button" data-mode="passage" aria-selected="false">Passage</button>
-    </div>
-    <button id="btn-go" class="go" type="button">
+  <footer class="mctl">
+    <button id="btn-notes" class="round" type="button" aria-label="Remarques">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v10H9l-4 4V5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <b id="n-notes" hidden>0</b>
+    </button>
+    <button id="btn-go" class="go" type="button" aria-label="Commencer la récitation">
       <svg viewBox="0 0 24 24" aria-hidden="true" class="i-mic"><rect x="8.5" y="3" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       <svg viewBox="0 0 24 24" aria-hidden="true" class="i-stop"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor"/></svg>
-      <span id="go-label">Commencer</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="i-wait"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="30 60" stroke-linecap="round"/></svg>
     </button>
+    <button id="btn-hide" class="round" type="button" aria-pressed="false" aria-label="Masquer la suite (révision du ḥifẓ)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="i-eye"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="i-eyeoff"><path d="M3 3l18 18M10.6 5.6A9.8 9.8 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-3 3.6M6.4 6.9C3.9 8.6 2.5 12 2.5 12S6 18.5 12 18.5c1.6 0 3-.4 4.2-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <div class="meter" aria-hidden="true"><i id="level"></i></div>
+  </footer>
+</section>
+
+<!-- ===================================================== Programme -->
+<section id="v-plan" class="view pview" hidden>
+  <header class="pbar">
+    <button id="btn-back" class="pill" type="button">‹ Muṣḥaf</button>
+    <h1>Programme</h1>
+    <button id="btn-add" class="pill accent" type="button">+ Ajouter</button>
+  </header>
+  <main class="pmain">
+    <section id="p-empty" class="pcard empty-plan" hidden>
+      <h2>Votre programme de révision</h2>
+      <p>Ajoutez ce que vous savez déjà (par exemple le juz ʿAmma, par rubʿ) : ces blocs entrent directement dans les révisions. Ajoutez vos nouveaux versets au fil de l'apprentissage : ils sont repris le jour même, puis à J+1, J+2, J+4 et J+7 avant de rejoindre les révisions.</p>
+      <div class="row"><button id="btn-quick-amma" class="btn" type="button">Ajouter le juz ʿAmma (8 rubʿ)</button><button class="btn ghost" type="button" data-open-add>Autre bloc…</button></div>
+    </section>
+    <section id="p-today" class="ptoday"></section>
+    <section class="psec" id="s-learning"><h2>Nouveaux versets <small id="t-learning"></small></h2><ol id="p-learning" class="blocks"></ol></section>
+    <section class="psec" id="s-reviews"><h2>Révisions du jour <small id="t-reviews"></small></h2><ol id="p-reviews" class="blocks"></ol></section>
+    <details class="psec" id="s-post"><summary><h2>Reportés à demain <small id="t-post"></small></h2></summary><p class="muted">Ils dépassent votre budget du jour. Ils passeront en priorité demain.</p><ol id="p-post" class="blocks"></ol></details>
+    <section class="psec" id="s-done"><h2>Faits aujourd'hui</h2><ol id="p-done" class="blocks"></ol></section>
+    <section class="psec" id="s-week"><h2>7 prochains jours</h2><div id="p-week" class="week"></div></section>
+    <details class="psec" id="s-all"><summary><h2>Tous les blocs <small id="t-all"></small></h2></summary><ol id="p-all" class="blocks compact"></ol></details>
+  </main>
+</section>
+
+<!-- ===================================================== Sheets -->
+<dialog id="sheet-notes" class="sheet">
+  <form method="dialog" class="sheet-head"><h2>Remarques</h2><button class="icon-btn" aria-label="Fermer">✕</button></form>
+  <div class="tabs" role="tablist">
+    <button role="tab" type="button" data-tab="tajweed" aria-selected="true">Tajwîd <b id="n-tajweed">0</b></button>
+    <button role="tab" type="button" data-tab="memo" aria-selected="false">Mémorisation <b id="n-memo">0</b></button>
   </div>
-  <div class="meter" aria-hidden="true"><i id="level"></i></div>
-  <div id="loading" class="loading" hidden>
-    <div class="bar"><i id="progress"></i></div>
-    <p><span id="progress-label">0 %</span> · <span id="loading-detail">Préparation…</span></p>
-    <button id="btn-cancel" class="link" type="button">Annuler</button>
-  </div>
-  <p id="error" class="error" role="alert" hidden></p>
-</footer>
+  <div id="filters" class="chips" role="group" aria-label="Filtrer par règle"></div>
+  <ol id="list-tajweed" class="list"></ol>
+  <ol id="list-memo" class="list" hidden></ol>
+  <p id="empty" class="empty">Les remarques apparaîtront ici pendant la récitation.</p>
+</dialog>
 
 <dialog id="sheet-word" class="sheet">
-  <form method="dialog" class="sheet-head"><h2 id="sw-title" dir="rtl" lang="ar"></h2><button class="icon-btn" aria-label="Fermer">✕</button></form>
+  <form method="dialog" class="sheet-head"><h2 id="sw-title" class="qword" dir="rtl"></h2><button class="icon-btn" aria-label="Fermer">✕</button></form>
   <p id="sw-ref" class="muted"></p>
   <ol id="sw-list" class="list"></ol>
 </dialog>
 
+<dialog id="sheet-result" class="sheet">
+  <form method="dialog" class="sheet-head"><h2>Bilan</h2><button class="icon-btn" aria-label="Fermer">✕</button></form>
+  <div id="result"></div>
+</dialog>
+
+<dialog id="sheet-goto" class="sheet">
+  <form method="dialog" class="sheet-head"><h2>Aller à</h2><button class="icon-btn" aria-label="Fermer">✕</button></form>
+  <div class="goto">
+    <label>Sourate <select id="g-surah"></select></label>
+    <label>Page <input id="g-page" type="number" inputmode="numeric" min="1" max="604"></label>
+    <label>Juz <select id="g-juz"></select></label>
+  </div>
+</dialog>
+
+<dialog id="sheet-add" class="sheet">
+  <form method="dialog" class="sheet-head"><h2>Ajouter au programme</h2><button class="icon-btn" aria-label="Fermer">✕</button></form>
+  <fieldset>
+    <legend>Ces versets sont…</legend>
+    <div class="seg seg-wide" id="a-kind">
+      <button type="button" data-v="new" aria-pressed="true">Nouveaux (à apprendre)</button>
+      <button type="button" data-v="learned" aria-pressed="false">Déjà appris</button>
+    </div>
+    <p id="a-kind-help" class="muted"></p>
+  </fieldset>
+  <fieldset>
+    <legend>Découpage</legend>
+    <div class="seg seg-wide" id="a-unit">
+      <button type="button" data-v="verses" aria-pressed="true">Par versets</button>
+      <button type="button" data-v="rub" aria-pressed="false">Par rubʿ</button>
+    </div>
+  </fieldset>
+  <fieldset id="a-verses">
+    <div class="passage">
+      <label class="f-surah">Sourate <select id="a-surah"></select></label>
+      <label>Du verset <input id="a-from" type="number" inputmode="numeric" min="1" value="1"></label>
+      <label>au <input id="a-to" type="number" inputmode="numeric" min="1" value="5"></label>
+    </div>
+    <p class="muted" id="a-verses-info"></p>
+  </fieldset>
+  <fieldset id="a-rubs" hidden>
+    <label class="inline">Juz <select id="a-juz"></select></label>
+    <div id="a-rub-list" class="toggles"></div>
+  </fieldset>
+  <p id="a-warn" class="muted warn" hidden></p>
+  <button id="btn-add-ok" class="btn wide" type="button">Ajouter</button>
+</dialog>
+
 <dialog id="sheet-settings" class="sheet">
   <form method="dialog" class="sheet-head"><h2>Réglages</h2><button class="icon-btn" aria-label="Fermer">✕</button></form>
+
+  <fieldset>
+    <legend>Muṣḥaf</legend>
+    <div class="seg seg-wide" id="s-edition">
+      <button type="button" data-v="1405">Médine 1405</button>
+      <button type="button" data-v="1421">Médine 1421</button>
+    </div>
+    <p class="muted">Les deux éditions ont 604 pages de 15 lignes mais pas les mêmes fins de ligne. Pour reconnaître la vôtre : dans l'édition 1405, la sourate al-Burûj commence en haut d'une page ; dans la 1421, la page commence par le dernier verset d'al-Inshiqâq.</p>
+    <button id="btn-check-edition" class="btn ghost" type="button">Voir la page d'al-Burûj</button>
+    <p id="s-fonts" class="muted"></p>
+    <div class="row"><button id="btn-fonts" class="btn ghost" type="button">Télécharger tout le muṣḥaf</button></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Programme</legend>
+    <label class="inline">Révisions par jour, au plus <input id="s-budget" type="number" inputmode="numeric" min="10" max="240" step="5"> min</label>
+    <p class="muted">Les nouveaux versets s'ajoutent à ce temps. Durées estimées d'après votre rythme réel (<span id="s-pace"></span>).</p>
+    <div class="row">
+      <button id="btn-export" class="btn ghost" type="button">Sauvegarder le programme</button>
+      <label class="btn ghost file">Restaurer…<input id="in-import" type="file" accept="application/json,.json"></label>
+    </div>
+  </fieldset>
 
   <fieldset>
     <legend>Sensibilité du tajwîd</legend>
@@ -126,11 +195,6 @@
   <fieldset>
     <legend>Règles vérifiées</legend>
     <div id="s-families" class="toggles"></div>
-  </fieldset>
-
-  <fieldset>
-    <legend>Affichage</legend>
-    <label class="toggle"><input type="checkbox" id="s-hide"><span><b>Masquer la suite</b><small>Les mots pas encore récités restent cachés (révision du ḥifẓ).</small></span></label>
   </fieldset>
 
   <fieldset>
@@ -155,16 +219,16 @@
     <legend>Hors connexion</legend>
     <p id="s-storage" class="muted">…</p>
     <div class="row">
-      <button id="btn-persist" type="button" class="btn">Garder les données</button>
-      <button id="btn-clear" type="button" class="btn ghost">Effacer les modèles</button>
+      <button id="btn-persist" type="button" class="btn ghost">Garder les données</button>
+      <button id="btn-clear" type="button" class="btn ghost">Effacer le modèle</button>
     </div>
   </fieldset>
 
   <fieldset class="about">
     <legend>À propos</legend>
-    <p>Tartîl suit la lecture Ḥafṣ ʿan ʿÂṣim. Les remarques de tajwîd sont des <b>indications</b> calculées par un modèle : elles aident à réviser mais ne remplacent pas l'écoute d'un enseignant qualifié.</p>
-    <p>Vérifiés : madd (présence et durée), ikhfâ', iqlâb, iẓhâr, idghâm, lâm shamsiyya, ghunna, shadda, voyelles, confusions de lettres (ḥâ'/hâ', ʿayn/hamza, ṣâd/sîn, ḍâd, ṭâ', ẓâ', qâf/kâf, thâ', dhâl). Non vérifiés : qalqala, tafkhîm du râ' et du lâm, imâla, ishmâm, rawm.</p>
-    <p class="small">Moteur de reconnaissance : <a href="https://tilawa.dev" target="_blank" rel="noopener">Tilawa</a> (code MIT, modèles CC BY 4.0, © yazinsai). Texte coranique : <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil</a>. Phonétisation : quran-transcript (MIT). Inférence : ONNX Runtime (MIT). Police : Amiri Quran (OFL).</p>
+    <p>Tartîl suit la lecture Ḥafṣ ʿan ʿÂṣim. Les remarques de tajwîd sont des <b>indications</b> calculées par un modèle : elles aident à réviser mais ne remplacent pas un enseignant qualifié.</p>
+    <p>Vérifiés : ikhfâ', iqlâb, iẓhâr, idghâm, lâm shamsiyya, shadda, voyelles, confusions de lettres (ḥâ'/hâ', ʿayn/hamza, ṣâd/sîn, ḍâd, ṭâ', ẓâ', qâf/kâf, thâ', dhâl) et, si vous l'activez, les madd. Non vérifiés : durée des madd et de la ghunna, qalqala, tafkhîm du râ' et du lâm, imâla, ishmâm, rawm.</p>
+    <p class="small">Muṣḥaf : calligraphie du Complexe du Roi Fahd (polices QPC, mise en page via Quran.com et zonetecde/mushaf-layout). Reconnaissance : <a href="https://tilawa.dev" target="_blank" rel="noopener">Tilawa</a> (MIT, modèles CC BY 4.0). Texte : Tanzil. Découpage en rubʿ : quran-meta (MIT). ONNX Runtime (MIT). Amiri Quran (OFL).</p>
     <p class="small" id="s-version"></p>
   </fieldset>
 </dialog>
