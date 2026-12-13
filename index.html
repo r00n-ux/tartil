@@ -18,9 +18,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" crossorigin="anonymous">
-<link rel="stylesheet" href="styles-b670dda8.css">
+<link rel="stylesheet" href="styles-6a079558.css">
 <script type="importmap">{"imports":{"onnxruntime-web/all":"https://cdn.jsdelivr.net/npm/onnxruntime-web@1.30.0/dist/ort.all.bundle.min.mjs"}}</script>
-<script type="module" src="app-AVBLDERW.js"></script>
+<script type="module" src="app-DTZQCO7C.js"></script>
 </head>
 <body data-view="mushaf" data-rec="idle">
 
@@ -205,6 +205,14 @@
       <button type="button" data-v="2">Deux pages</button>
     </div>
     <p class="muted">Automatique : deux pages en vis-à-vis quand l'écran est large (iPhone Duo ouvert), sinon une page. En deux pages, les pages sont seules à l'écran, la reliure au milieu (sur le pli) : touchez la marge ou entre les lignes pour afficher les boutons.</p>
+    <p class="muted" style="margin-top:14px">Reliure sur le pli (deux pages)</p>
+    <div class="row fold">
+      <button id="s-fold-l" class="btn ghost small" type="button" aria-label="Décaler la reliure à gauche">◀</button>
+      <span id="s-fold-v" class="foldv">Auto</span>
+      <button id="s-fold-r" class="btn ghost small" type="button" aria-label="Décaler la reliure à droite">▶</button>
+      <button id="s-fold-auto" class="btn ghost small" type="button">Auto</button>
+    </div>
+    <p class="muted">La barre d'état de l'iPhone (heure, Wi-Fi) prend une bande sur le côté : Tartîl en tient compte pour placer la reliure sur le pli. Si elle n'y tombe pas exactement, ajustez-la ici.</p>
     <p id="s-fonts" class="muted"></p>
     <div class="row"><button id="btn-fonts" class="btn ghost" type="button">Télécharger tout le muṣḥaf</button></div>
   </fieldset>

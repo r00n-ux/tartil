@@ -13,6 +13,9 @@ NOUVEAU DANS CETTE VERSION
     milieu, sur le pli (position « livre » écran légèrement plié). Touchez la marge ou
     l'espace entre les lignes pour afficher les boutons ; ils se cachent seuls (pendant la
     récitation, un point rouge dans le coin indique le micro). Fermé : une page.
+    La barre d'état (heure, Wi-Fi) occupe une bande à droite de l'écran ouvert : Tartîl
+    la compense pour que la reliure tombe sur le pli ; ajustement fin dans Réglages ›
+    Muṣḥaf › Reliure sur le pli.
     Fond : clair par défaut, même si l'iPhone est en mode sombre (Réglages › Muṣḥaf › Fond). Ouvert et tourné d'un quart
     de tour : une seule page, encore plus grande. Réglages › Muṣḥaf › Pages affichées :
     Automatique, Une page ou Deux pages.
